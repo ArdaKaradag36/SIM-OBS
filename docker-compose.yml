@@ -6,7 +6,8 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: simobs
     ports:
-      - "15432:5432"
+      # 15432 sık yerel Postgres ile çakışır; host portu buradan değiştirin.
+      - "15433:5432"
     volumes:
       - simobs_pg_data:/var/lib/postgresql/data
     healthcheck:

@@ -24,7 +24,7 @@ def get_conn():
         return psycopg2.connect(url)
     return psycopg2.connect(
         host=os.environ.get("SIMOBS_DB_HOST", "localhost"),
-        port=int(os.environ.get("SIMOBS_DB_PORT", "15432")),
+        port=int(os.environ.get("SIMOBS_DB_PORT", "15433")),
         dbname=os.environ.get("SIMOBS_DB_NAME", "simobs"),
         user=os.environ.get("SIMOBS_DB_USER", "postgres"),
         password=os.environ.get("SIMOBS_DB_PASSWORD", "postgres"),
