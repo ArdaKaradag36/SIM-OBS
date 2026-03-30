@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+**/.venv/
+**/__pycache__/
+*.user
+.vs/
+.idea/
+.env
+.env.*
+*.log
+appsettings.*.local.json
+secrets.json

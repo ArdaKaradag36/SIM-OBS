@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="obs-api-base" content="" />
+  <title>Öğrenci Bilgi Sistemi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Ana menü">
+      <div class="sidebar__brand">
+        <div class="sidebar__logo" aria-hidden="true">ÖBS</div>
+        <div>
+          <div class="sidebar__title">Öğrenci Bilgi</div>
+          <div class="sidebar__subtitle">Yönetim</div>
+        </div>
+      </div>
+      <nav class="sidebar__nav" id="mainNav">
+        <button type="button" class="nav-item is-active" data-view="genel">
+          <svg class="nav-item__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg>
+          Özet
+        </button>
+        <button type="button" class="nav-item" data-view="ogrenciler">
+          <svg class="nav-item__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V20h14v-3.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V20h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          Öğrenciler
+        </button>
+        <button type="button" class="nav-item" data-view="ders">
+          <svg class="nav-item__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+          Ders kayıtları
+        </button>
+        <button type="button" class="nav-item" data-view="notlar">
+          <svg class="nav-item__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+          Notlar
+        </button>
+        <button type="button" class="nav-item" data-view="devamsizlik">
+          <svg class="nav-item__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/></svg>
+          Devamsızlık
+        </button>
+        <button type="button" class="nav-item" data-view="loglar">
+          <svg class="nav-item__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 3H6v18h12V10l-5-7zm3 15H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V5l4 4h-4z"/></svg>
+          İşlem logları
+        </button>
+        <div class="sidebar__divider"></div>
+        <button type="button" class="nav-item nav-item--emphasis" data-view="senkron">
+          <svg class="nav-item__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 6V3L8 7l4 4V8c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 16.03 20 14.57 20 13c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 9.97 4 11.43 4 13c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
+          No güncelleme
+        </button>
+      </nav>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <h1 class="topbar__heading" id="pageTitle">Özet</h1>
+        <p class="topbar__lede" id="pageLede">Kayıt sayıları</p>
+      </header>
+
+      <main class="main" id="main-content">
+      <section class="view" id="view-genel" aria-labelledby="pageTitle">
+        <div class="stats stats--skeleton" id="ozetStats" aria-live="polite">
+          <div class="skeleton skeleton--card"></div>
+          <div class="skeleton skeleton--card"></div>
+          <div class="skeleton skeleton--card"></div>
+          <div class="skeleton skeleton--card"></div>
+          <div class="skeleton skeleton--card"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-ogrenciler" hidden>
+        <div class="toolbar">
+          <input type="search" id="ogrAra" class="field field--grow" placeholder="Ad, soyad, TCKN veya öğrenci no" autocomplete="off" />
+          <button type="button" class="btn btn--primary" id="ogrAraBtn">Ara</button>
+        </div>
+        <div class="panel">
+          <div class="table-scroller">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Öğrenci no</th>
+                  <th>TCKN</th>
+                  <th>Ad</th>
+                  <th>Soyad</th>
+                </tr>
+              </thead>
+              <tbody id="ogrTbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="pager" id="ogrPager"></div>
+
+        <div class="drawer" id="ogrDetay" hidden>
+          <div class="drawer__head">
+            <h2 class="drawer__title" id="ogrDetayBaslik">Öğrenci</h2>
+            <button type="button" class="btn btn--ghost" id="ogrDetayKapat">Kapat</button>
+          </div>
+          <dl class="meta-grid" id="ogrDetayMeta"></dl>
+          <div class="tabs" id="ogrSubtabs" role="tablist">
+            <button type="button" class="tabs__btn is-active" data-sub="ders" role="tab">Dersler</button>
+            <button type="button" class="tabs__btn" data-sub="notlar" role="tab">Notlar</button>
+            <button type="button" class="tabs__btn" data-sub="devamsizlik" role="tab">Devamsızlık</button>
+          </div>
+          <div class="panel">
+            <div class="table-scroller table-scroller--short">
+              <table class="table" id="ogrDetayTable">
+                <thead id="ogrDetayThead"></thead>
+                <tbody id="ogrDetayTbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="pager" id="ogrDetayPager"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-ders" hidden>
+        <div class="toolbar">
+          <input type="search" id="dersQ" class="field field--grow" placeholder="Ders kodu, dönem, kayıt id…" />
+          <input type="text" id="dersOgrNo" inputmode="numeric" placeholder="Öğrenci no" class="field field--sm" />
+          <button type="button" class="btn btn--primary" id="dersBtn">Uygula</button>
+        </div>
+        <div class="panel">
+          <div class="table-scroller">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Kayıt</th>
+                  <th>Öğrenci no</th>
+                  <th>Ders</th>
+                  <th>Dönem</th>
+                </tr>
+              </thead>
+              <tbody id="dersTbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="pager" id="dersPager"></div>
+      </section>
+
+      <section class="view" id="view-notlar" hidden>
+        <div class="toolbar">
+          <input type="search" id="notQ" class="field field--grow" placeholder="Arama" />
+          <input type="text" id="notOgrNo" inputmode="numeric" placeholder="Öğrenci no" class="field field--sm" />
+          <button type="button" class="btn btn--primary" id="notBtn">Uygula</button>
+        </div>
+        <div class="panel">
+          <div class="table-scroller">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Not</th>
+                  <th>Öğrenci no</th>
+                  <th>Ders</th>
+                  <th>Vize</th>
+                  <th>Final</th>
+                </tr>
+              </thead>
+              <tbody id="notTbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="pager" id="notPager"></div>
+      </section>
+
+      <section class="view" id="view-devamsizlik" hidden>
+        <div class="toolbar">
+          <input type="search" id="devQ" class="field field--grow" placeholder="Arama" />
+          <input type="text" id="devOgrNo" inputmode="numeric" placeholder="Öğrenci no" class="field field--sm" />
+          <button type="button" class="btn btn--primary" id="devBtn">Uygula</button>
+        </div>
+        <div class="panel">
+          <div class="table-scroller">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Öğrenci no</th>
+                  <th>Tarih</th>
+                  <th>Durum</th>
+                </tr>
+              </thead>
+              <tbody id="devTbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="pager" id="devPager"></div>
+      </section>
+
+      <section class="view" id="view-loglar" hidden>
+        <div class="toolbar toolbar--end">
+          <button type="button" class="btn btn--secondary" id="logBtn">Yenile</button>
+        </div>
+        <div class="panel">
+          <div class="table-scroller">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Zaman</th>
+                  <th>Kullanıcı</th>
+                  <th>Alan</th>
+                  <th>Eski</th>
+                  <th>Yeni</th>
+                  <th>Not</th>
+                </tr>
+              </thead>
+              <tbody id="logTbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="pager" id="logPager"></div>
+      </section>
+
+      <section class="view" id="view-senkron" hidden>
+        <div class="card">
+          <h2 class="card__title">Öğrenci seç</h2>
+          <div class="toolbar toolbar--wrap">
+            <label class="field-label">TCKN<input type="text" id="tckn" class="field" maxlength="11" /></label>
+            <span class="toolbar__sep">veya</span>
+            <label class="field-label">Öğrenci no<input type="text" id="ogrenciNo" class="field" inputmode="numeric" /></label>
+            <button type="button" id="btnAra" class="btn btn--primary">Bul</button>
+          </div>
+          <div id="aramaHata" class="alert alert--error" hidden></div>
+        </div>
+        <div class="card" id="sonucPanel" hidden>
+          <h2 class="card__title">Kayıt</h2>
+          <dl class="meta-grid meta-grid--tight">
+            <dt>Ad Soyad</dt><dd id="adSoyad">—</dd>
+            <dt>TCKN</dt><dd id="outTckn">—</dd>
+            <dt>Öğrenci no</dt><dd id="outNo">—</dd>
+            <dt>Ders kayıt</dt><dd id="cntDers">—</dd>
+            <dt>Not</dt><dd id="cntNot">—</dd>
+            <dt>Devamsızlık</dt><dd id="cntDev">—</dd>
+          </dl>
+          <h3 class="card__subtitle">Yeni numara</h3>
+          <div class="toolbar toolbar--wrap">
+            <label class="field-label">Yeni no<input type="text" id="yeniNo" class="field" inputmode="numeric" /></label>
+            <label class="field-label">İşlemi yapan<input type="text" id="islemYapan" class="field" value="Yönetim" /></label>
+            <button type="button" id="btnSenkron" class="btn btn--primary">Güncelle</button>
+          </div>
+          <div id="senkronHata" class="alert alert--error" hidden></div>
+        </div>
+        <div class="card card--success" id="islemSonuc" hidden>
+          <h2 class="card__title">Sonuç</h2>
+          <p id="islemMesaj" class="card__ok"></p>
+          <ul id="islemDetay" class="list-bullets"></ul>
+        </div>
+      </section>
+      </main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
