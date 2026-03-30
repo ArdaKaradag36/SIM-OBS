@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Faker ile PostgreSQL'e toplu örnek veri. Ortam: OBS_DATABASE_URL veya OBS_DB_*."""
 from __future__ import annotations
 
 import os
@@ -11,25 +10,24 @@ import psycopg2
 from faker import Faker
 from psycopg2.extras import execute_batch
 
-# --- yapılandırma ---
-STUDENT_COUNT = int(os.environ.get("OBS_SEED_STUDENTS", "100000"))
-TARGET_NOTLAR = int(os.environ.get("OBS_SEED_NOTLAR", "500000"))
-TARGET_DEVAMSIZLIK = int(os.environ.get("OBS_SEED_DEVAMSIZLIK", "1000000"))
+STUDENT_COUNT = int(os.environ.get("SIMOBS_SEED_STUDENTS", "100000"))
+TARGET_NOTLAR = int(os.environ.get("SIMOBS_SEED_NOTLAR", "500000"))
+TARGET_DEVAMSIZLIK = int(os.environ.get("SIMOBS_SEED_DEVAMSIZLIK", "1000000"))
 
 BATCH = 5000
-OGRENCI_NO_START = int(os.environ.get("OBS_OGRENCI_NO_START", "100000000"))
+OGRENCI_NO_START = int(os.environ.get("SIMOBS_OGRENCI_NO_START", "100000000"))
 
 
 def get_conn():
-    url = os.environ.get("OBS_DATABASE_URL")
+    url = os.environ.get("SIMOBS_DATABASE_URL")
     if url:
         return psycopg2.connect(url)
     return psycopg2.connect(
-        host=os.environ.get("OBS_DB_HOST", "localhost"),
-        port=int(os.environ.get("OBS_DB_PORT", "15432")),
-        dbname=os.environ.get("OBS_DB_NAME", "obs_test"),
-        user=os.environ.get("OBS_DB_USER", "postgres"),
-        password=os.environ.get("OBS_DB_PASSWORD", "postgres"),
+        host=os.environ.get("SIMOBS_DB_HOST", "localhost"),
+        port=int(os.environ.get("SIMOBS_DB_PORT", "15432")),
+        dbname=os.environ.get("SIMOBS_DB_NAME", "simobs"),
+        user=os.environ.get("SIMOBS_DB_USER", "postgres"),
+        password=os.environ.get("SIMOBS_DB_PASSWORD", "postgres"),
     )
 
 
@@ -86,7 +84,6 @@ def main() -> int:
     conn.commit()
     print("Öğrenciler tamam.")
 
-    # Ders kayıtları: her öğrenciye 2–8 ders
     print("Ders kayıtları yazılıyor...")
     dk_rows = []
     for tckn, no, _, _ in students:
@@ -118,7 +115,6 @@ def main() -> int:
         )
         conn.commit()
 
-    # Notlar: hedef sayıya yaklaşana kadar rastgele öğrenci + mevcut ders çifti
     print(f"Notlar hedefi ~{TARGET_NOTLAR}...")
     cur.execute("SELECT ogrenci_no, ders_kodu FROM ders_kayitlari")
     pairs = cur.fetchall()
@@ -153,7 +149,6 @@ def main() -> int:
         )
         conn.commit()
 
-    # Devamsızlık: rastgele öğrenci + tarih
     print(f"Devamsızlık hedefi ~{TARGET_DEVAMSIZLIK}...")
     durumlar = ["geldi", "gelmedi", "mazeretli", "raporlu"]
     start_d = date(2022, 1, 1)

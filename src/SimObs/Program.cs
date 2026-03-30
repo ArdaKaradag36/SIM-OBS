@@ -1,4 +1,4 @@
-using ObsApi.Services;
+using SimObs.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -64,7 +64,7 @@ var obs = api.MapGroup("/obs");
 
 obs.MapGet("/ozet", async (ObsVeriServisi v, CancellationToken ct) =>
     Results.Ok(await v.OzetAsync(ct)))
-    .WithName("ObsOzet");
+    .WithName("SimObsOzet");
 
 obs.MapGet("/ogrenciler", async (
     string? q,
@@ -73,7 +73,7 @@ obs.MapGet("/ogrenciler", async (
     ObsVeriServisi v,
     CancellationToken ct) =>
     Results.Ok(await v.OgrencilerListeAsync(q, sayfa ?? 1, sayfaBoyutu ?? 25, ct)))
-    .WithName("ObsOgrenciler");
+    .WithName("SimObsOgrenciler");
 
 obs.MapGet("/ogrenciler/{ogrenciNo:long}/profil", async (
     long ogrenciNo,
@@ -83,7 +83,7 @@ obs.MapGet("/ogrenciler/{ogrenciNo:long}/profil", async (
     var p = await v.OgrenciProfilAsync(ogrenciNo, ct);
     return p is null ? Results.NotFound() : Results.Ok(p);
 })
-.WithName("ObsOgrenciProfil");
+.WithName("SimObsOgrenciProfil");
 
 obs.MapGet("/ogrenciler/{ogrenciNo:long}/ders-kayitlari", async (
     long ogrenciNo,
@@ -92,7 +92,7 @@ obs.MapGet("/ogrenciler/{ogrenciNo:long}/ders-kayitlari", async (
     ObsVeriServisi v,
     CancellationToken ct) =>
     Results.Ok(await v.OgrenciDersKayitlariAsync(ogrenciNo, sayfa ?? 1, sayfaBoyutu ?? 25, ct)))
-    .WithName("ObsOgrenciDers");
+    .WithName("SimObsOgrenciDers");
 
 obs.MapGet("/ogrenciler/{ogrenciNo:long}/notlar", async (
     long ogrenciNo,
@@ -101,7 +101,7 @@ obs.MapGet("/ogrenciler/{ogrenciNo:long}/notlar", async (
     ObsVeriServisi v,
     CancellationToken ct) =>
     Results.Ok(await v.OgrenciNotlarAsync(ogrenciNo, sayfa ?? 1, sayfaBoyutu ?? 25, ct)))
-    .WithName("ObsOgrenciNotlar");
+    .WithName("SimObsOgrenciNotlar");
 
 obs.MapGet("/ogrenciler/{ogrenciNo:long}/devamsizlik", async (
     long ogrenciNo,
@@ -110,7 +110,7 @@ obs.MapGet("/ogrenciler/{ogrenciNo:long}/devamsizlik", async (
     ObsVeriServisi v,
     CancellationToken ct) =>
     Results.Ok(await v.OgrenciDevamsizlikAsync(ogrenciNo, sayfa ?? 1, sayfaBoyutu ?? 25, ct)))
-    .WithName("ObsOgrenciDevamsizlik");
+    .WithName("SimObsOgrenciDevamsizlik");
 
 obs.MapGet("/ders-kayitlari", async (
     string? q,
@@ -120,7 +120,7 @@ obs.MapGet("/ders-kayitlari", async (
     ObsVeriServisi v,
     CancellationToken ct) =>
     Results.Ok(await v.DersKayitlariGenelAsync(q, ogrenciNo, sayfa ?? 1, sayfaBoyutu ?? 25, ct)))
-    .WithName("ObsDersGenel");
+    .WithName("SimObsDersGenel");
 
 obs.MapGet("/notlar", async (
     string? q,
@@ -130,7 +130,7 @@ obs.MapGet("/notlar", async (
     ObsVeriServisi v,
     CancellationToken ct) =>
     Results.Ok(await v.NotlarGenelAsync(q, ogrenciNo, sayfa ?? 1, sayfaBoyutu ?? 25, ct)))
-    .WithName("ObsNotlarGenel");
+    .WithName("SimObsNotlarGenel");
 
 obs.MapGet("/devamsizlik", async (
     string? q,
@@ -140,7 +140,7 @@ obs.MapGet("/devamsizlik", async (
     ObsVeriServisi v,
     CancellationToken ct) =>
     Results.Ok(await v.DevamsizlikGenelAsync(q, ogrenciNo, sayfa ?? 1, sayfaBoyutu ?? 25, ct)))
-    .WithName("ObsDevamsizlikGenel");
+    .WithName("SimObsDevamsizlikGenel");
 
 obs.MapGet("/sistem-loglari", async (
     int? sayfa,
@@ -148,7 +148,7 @@ obs.MapGet("/sistem-loglari", async (
     ObsVeriServisi v,
     CancellationToken ct) =>
     Results.Ok(await v.SistemLoglariAsync(sayfa ?? 1, sayfaBoyutu ?? 25, ct)))
-    .WithName("ObsLoglar");
+    .WithName("SimObsLoglar");
 
 app.MapFallbackToFile("index.html");
 

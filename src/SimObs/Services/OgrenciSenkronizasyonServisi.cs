@@ -1,6 +1,6 @@
 using Npgsql;
 
-namespace ObsApi.Services;
+namespace SimObs.Services;
 
 public sealed class OgrenciSenkronizasyonServisi
 {

@@ -4,16 +4,16 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: obs_test
+      POSTGRES_DB: simobs
     ports:
       - "15432:5432"
     volumes:
-      - obs_pg_data:/var/lib/postgresql/data
+      - simobs_pg_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d obs_test"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d simobs"]
       interval: 3s
       timeout: 5s
       retries: 5
 
 volumes:
-  obs_pg_data:
+  simobs_pg_data:

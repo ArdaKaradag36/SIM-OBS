@@ -1,0 +1,7 @@
+@SimObs_HostAddress = http://localhost:5227
+
+GET {{SimObs_HostAddress}}/api/obs/ozet
+
+###
+
+GET {{SimObs_HostAddress}}/api/ogrenci/lookup?ogrenciNo=100000000

@@ -1,5 +1,3 @@
--- PostgreSQL. İlişkisel FK tanımlı değildir (örnek senaryo).
-
 CREATE TABLE IF NOT EXISTS ogrenciler (
     tckn            VARCHAR(11) PRIMARY KEY,
     ogrenci_no      BIGINT NOT NULL UNIQUE,

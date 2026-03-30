@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id);
 
 function apiUrl(path) {
-  const raw = document.querySelector('meta[name="obs-api-base"]')?.getAttribute("content");
+  const raw = document.querySelector('meta[name="simobs-api-base"]')?.getAttribute("content");
   const base = raw != null ? String(raw).trim().replace(/\/$/, "") : "";
   const p = path.startsWith("/") ? path : `/${path}`;
   return base ? `${base}${p}` : p;
@@ -17,7 +17,7 @@ async function getJson(path) {
     const t = text.trimStart();
     if (t.startsWith("<!") || t.includes("<!DOCTYPE")) {
       throw new Error(
-        "API yanıtı beklenenden farklı. Uygulamayı `dotnet run` ile aynı kökten açın veya meta obs-api-base ile API adresini tanımlayın."
+        "API yanıtı beklenenden farklı. `dotnet run` ile aynı kökten açın veya meta simobs-api-base ile adresi verin."
       );
     }
     throw new Error(`Geçersiz yanıt (${res.status})`);

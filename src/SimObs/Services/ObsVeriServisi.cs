@@ -1,7 +1,7 @@
 using Npgsql;
 using NpgsqlTypes;
 
-namespace ObsApi.Services;
+namespace SimObs.Services;
 
 public sealed class ObsVeriServisi
 {
